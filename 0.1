@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>TF家族练习生模拟器</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #111;
+            color: white;
+            text-align: center;
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        .stat {
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>TF家族练习生模拟器</h1>
+
+<p id="round">回合：1 / 10</p>
+
+<div class="stat">唱功: <span id="vocal">10</span> / 100</div>
+<div class="stat">舞蹈基础: <span id="dance">10</span> / 100</div>
+<div class="stat">人气: <span id="popularity">10</span> / 100</div>
+<div class="stat">争议值: <span id="scandal">0</span> / 100</div>
+
+<div id="actions">
+    <button onclick="trainVocal()">声乐训练</button>
+    <button onclick="trainDance()">舞蹈训练</button>
+    <button onclick="dailyContent()">录日常物料</button>
+</div>
+
+<p id="result"></p>
+
+<script>
+
+let round = 1;
+let maxRound = 10;
+
+let vocal = 10;
+let dance = 10;
+let popularity = 10;
+let scandal = 0;
+
+function updateDisplay() {
+    document.getElementById("round").innerText = "回合：" + round + " / " + maxRound;
+    document.getElementById("vocal").innerText = vocal;
+    document.getElementById("dance").innerText = dance;
+    document.getElementById("popularity").innerText = popularity;
+    document.getElementById("scandal").innerText = scandal;
+}
+
+function nextRound() {
+    round++;
+    if (round > maxRound) {
+        endGame();
+        return;
+    }
+    updateDisplay();
+}
+
+function trainVocal() {
+    vocal += 8;
+    if (Math.random() < 0.3) {
+        popularity += 10;
+        document.getElementById("result").innerText = "唱歌时幽默出圈，成梗“x不落”，人气上升。";
+    } else {
+        document.getElementById("result").innerText = "你刻苦练习声乐，唱功提升。";
+    }
+    nextRound();
+}
+
+function trainDance() {
+    dance += 8;
+    if (Math.random() < 0.3) {
+        popularity += 10;
+        document.getElementById("result").innerText = "舞蹈失误反而出圈，成梗“校服对镜甩手”，人气上升。";
+    } else {
+        document.getElementById("result").innerText = "你努力练舞，舞蹈基础提升。";
+    }
+    nextRound();
+}
+
+function dailyContent() {
+    popularity += 8;
+    if (Math.random() < 0.3) {
+        scandal += 10;
+        document.getElementById("result").innerText = "与队员组成CP引发争议，争议值上升。";
+    } else {
+        document.getElementById("result").innerText = "日常物料表现自然，人气增长。";
+    }
+    nextRound();
+}
+
+function endGame() {
+    document.getElementById("actions").innerHTML = "";
+
+    let resultText = "";
+
+    if (vocal >= 50 && dance >= 50 && popularity >= 45 && scandal <= 30) {
+        resultText = "🎉 你成功进入7人团，成团出道。";
+    }
+    else if (vocal >= 50 && dance >= 50 && popularity >= 45 && scandal > 30) {
+        resultText = "⚠️ 实力达标但争议过高，被公司雪藏。";
+    }
+    else if (popularity >= 60 && scandal <= 40) {
+        resultText = "🌟 未成团，但人气足够，厂牌solo出道。";
+    }
+    else if (scandal > 50) {
+        resultText = "💥 争议过高，下楼解约。";
+    }
+    else {
+        resultText = "🕯️ 未能出道，训练结束，默默退场。";
+    }
+
+    document.getElementById("result").innerText = resultText;
+}
+
+updateDisplay();
+
+</script>
+
+</body>
+</html>
